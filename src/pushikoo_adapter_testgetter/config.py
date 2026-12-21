@@ -1,22 +1,22 @@
-from pushikoo_interface import GetterConfig, GetterInstanceConfig
+from pushikoo_sdk.models import Ids
 from pydantic import BaseModel, Field
 
-# GetterConfig and GetterInstanceConfig inherit from pydantic.BaseModel,
-# so when defining your own ClassConfig / InstanceConfig,
-# you are essentially defining a BaseModel and can fully use all BaseModel features.
+
+class GetListOption(BaseModel):
+    count: int = Field(2, ge=0, description="模拟列表长度；增加此值可产生新 ID")
+    ids: Ids | None = Field(None, description="端到端测试用固定列表；设置后覆盖 count")
 
 
-class AdapterConfig(GetterConfig):
-    class GetListOption(BaseModel):
-        count: int = Field(default=2, description="Number of items to get")
+class AdapterConfig(BaseModel):
+    get_list_option: GetListOption = Field(default_factory=GetListOption)
+    mockapi_delay: float = Field(0.1, ge=0, description="每次模拟 API 调用的延迟（秒）")
 
-    get_list_option: GetListOption = Field(
-        default_factory=GetListOption,
-        description="Get list option",
+
+class InstanceConfig(BaseModel):
+    token: str = Field(
+        "",
+        repr=False,
+        json_schema_extra={"writeOnly": True},
+        description="模拟凭据，expired 表示已过期",
     )
-    mockapi_delay: float = Field(default=0.1, description="Mock API delay in seconds")
-
-
-class InstanceConfig(GetterInstanceConfig):
-    token: str = Field(default="7070707", description="Token for authentication")
-    userid: str = Field(default="123456", description="User ID")
+    userid: str = "123456"

@@ -3,34 +3,31 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-authors = [{ name = "Pushikoo" }]
-classifiers = [
-  "Programming Language :: Python :: 3",
-  "Operating System :: OS Independent",
-]
-dependencies = ["fastapi", "pushikoo-interface>=1.4.0", "requests", "loguru"]
-description = "TestGetter for pushikoo-adapter development as a template."
 name = "pushikoo-adapter-testgetter"
+description = "Example Pushikoo HTTP getter"
+authors = [{name = "Pushikoo"}]
 readme = "README.md"
-requires-python = ">=3.10"
-dynamic = ['version']
-
-[project.optional-dependencies]
-dev = ["ruff", "pytest", "httpx"]
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = ["pushikoo-sdk[server]>=0.1.1,<0.2", "pydantic>=2.11,<3", "fastapi>=0.115"]
 
 [project.urls]
-"Homepage" = "https://github.com/Pushikoo/pushikoo-adapter-testgetter"
+Repository = "https://github.com/Pushikoo/pushikoo-adapter-testgetter"
 
-[tool.pytest.ini_options]
-pythonpath = ["src"]
-testpaths = ["test"]
-
-[tool.hatch.build.targets.sdist]
-exclude = ["/.github", "/.vscode", "/uv.lock", "/.gitignore"]
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff>=0.12"]
 
 [tool.hatch.version]
 source = "vcs"
 
-[project.entry-points."pushikoo.adapter"]
-# TODO: Define your adapter export point here
-testgetter = "pushikoo_adapter_testgetter:TestGetter"
+[tool.hatch.version.raw-options]
+git_describe_command = "git describe --dirty --tags --long --match v[0-9]*"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "ASYNC"]
