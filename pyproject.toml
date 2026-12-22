@@ -10,7 +10,7 @@ readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.12"
 dynamic = ["version"]
-dependencies = ["pushikoo-sdk[server]>=0.1.1,<0.2", "pydantic>=2.11,<3", "fastapi>=0.115"]
+dependencies = ["pushikoo-sdk[server]>=0.3,<0.4", "pydantic>=2.11,<3", "fastapi>=0.115"]
 
 [project.urls]
 Repository = "https://github.com/Pushikoo/pushikoo-adapter-testgetter"

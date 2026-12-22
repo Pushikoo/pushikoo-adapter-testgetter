@@ -1,6 +1,6 @@
 # pushikoo-adapter-testgetter
 
-Python 3.12 · [Pushikoo SDK](https://github.com/Pushikoo/pushikoo-sdk-python/tree/v0.1.1) · HTTP 协议 1 · AGPL-3.0-only
+Python 3.12 · [Pushikoo SDK](https://github.com/Pushikoo/pushikoo-sdk-python/tree/v0.3.0) · HTTP 协议 1.0.0 · AGPL-3.0-only
 
 这是一个完全离线的 Getter：模拟接口没有列表缓存，任意 ID 可以直接冷 fetch。响应只带 Markdown、元数据和逻辑文件引用。插件不向外站发请求，也不保存实例配置。
 
@@ -55,4 +55,4 @@ uv run pytest -q
 docker build --pull -t testgetter:local .
 ```
 
-[测试](test/test_basic.py) 用 SDK 的假宿主调用插件，不依赖线上环境。推送 `rewrite` 后 [GitHub Actions](.github/workflows/image.yml) 先跑测试，再构建镜像、运行独立 P1 一致性检查。通过后发布 `:rewrite` 和 `:sha-<7 位提交哈希>`；固定版本测试建议用后者。正式版标签 `vX.Y.Z` 对应镜像 `:X.Y.Z`。不再发布到 PyPI。
+[测试](test/test_basic.py) 用 SDK 的假宿主调用插件，不依赖线上环境。推送 `rewrite` 后 [GitHub Actions](.github/workflows/image.yml) 先跑测试，再构建镜像、运行独立协议 1.0.0 一致性检查。通过后发布 `:rewrite` 和 `:sha-<7 位提交哈希>`；固定版本测试建议用后者。正式版标签 `vX.Y.Z` 对应镜像 `:X.Y.Z`。不再发布到 PyPI。
