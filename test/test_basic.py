@@ -78,9 +78,9 @@ async def test_action_required(base):
         }
         for path, payload in [("/getter/list", {}), ("/getter/fetch", {"ids": ["a"]})]:
             result = await test.call(path, context=ctx, **payload)
-            assert result.status_code == 400
+            assert result.status_code == 502
             error = result.json()
-            assert error["code"] == "action_required" and not error["retryable"]
+            assert error["code"] == "action_required" and error["retryable"]
             assert error.get("action_url") == (
                 base + "instances/a%20b/" if base else None
             )

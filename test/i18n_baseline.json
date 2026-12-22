@@ -1,0 +1,67 @@
+{
+  "instance": {
+    "properties": {
+      "token": {
+        "description": "模拟凭据，expired 表示已过期",
+        "title": "Token",
+        "type": "string",
+        "writeOnly": true
+      },
+      "userid": {
+        "default": "123456",
+        "title": "Userid",
+        "type": "string"
+      }
+    },
+    "title": "InstanceConfig",
+    "type": "object"
+  },
+  "plugin": {
+    "$defs": {
+      "GetListOption": {
+        "properties": {
+          "count": {
+            "default": 2,
+            "description": "模拟列表长度；增加此值可产生新 ID",
+            "minimum": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "端到端测试用固定列表；设置后覆盖 count",
+            "title": "Ids"
+          }
+        },
+        "title": "GetListOption",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "get_list_option": {
+        "$ref": "#/$defs/GetListOption"
+      },
+      "mockapi_delay": {
+        "default": 0.1,
+        "description": "每次模拟 API 调用的延迟（秒）",
+        "minimum": 0,
+        "title": "Mockapi Delay",
+        "type": "number"
+      }
+    },
+    "title": "AdapterConfig",
+    "type": "object"
+  }
+}
