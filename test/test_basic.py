@@ -1,7 +1,7 @@
 from datetime import datetime
 
 import pytest
-from pushikoo_sdk.markdown import to_html
+from pushikoo_sdk.markdown import parser
 from pushikoo_sdk.testing import plugin_client
 
 from pushikoo_adapter_testgetter import TestGetter as Plugin
@@ -39,7 +39,7 @@ async def test_cold_fetch_and_uploads():
         assert datetime.fromisoformat(msg["ts"]).tzinfo is not None
         assert msg["urls"] == ["https://example.org/posts/%2A%2Aa%2A%2A"]
         assert msg["title"] not in msg["body"]
-        assert "**a** *literal*" in to_html(msg["body"])
+        assert "**a** *literal*" in parser().render(msg["body"])
         assert len(test.host.files) == 2
         for key, (data, mime, call_id) in test.host.files.items():
             assert call_id == "cold"
